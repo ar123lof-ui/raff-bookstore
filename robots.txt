@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ar123lof-ui.github.io/raff-bookstore/sitemap.xml
