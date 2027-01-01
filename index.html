@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ec">
+    <meta
+      name="description"
+      content="رفّ، متجر عربي للكتب الإلكترونية مع احترام حقوق المؤلفين."
+    >
+    <title>رفّ — اقرأ ما تحب</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1e302a;
+        --muted: #68736d;
+        --paper: #f6f3ec;
+        --card: #fffefa;
+        --green: #315d49;
+        --green-dark: #244735;
+        --line: #e4e5dc;
+        --orange: #df8b55;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+      header {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.45rem; font-weight: 800; }
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 12px 12px 12px 4px;
+        background: var(--green);
+        color: white;
+        font-size: 1.15rem;
+      }
+
+      nav { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .93rem; }
+      nav a:hover { color: var(--green); }
+      .nav-cta, .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        padding: 0 22px;
+        transition: background .2s, transform .2s;
+      }
+      .nav-cta:hover, .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+      .hero {
+        display: grid;
+        min-height: 510px;
+        grid-template-columns: 1.1fr .9fr;
+        align-items: center;
+        gap: 40px;
+        padding-block: 54px 64px;
+      }
+      .eyebrow { color: var(--green); font-size: .9rem; font-weight: 800; letter-spacing: .02em; }
+      h1 { max-width: 600px; margin: 12px 0 18px; font-size: clamp(2.6rem, 5.5vw, 4.5rem); line-height: 1.18; letter-spacing: -.045em; }
+      h1 span { color: var(--green); }
+      .hero-copy { max-width: 520px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+      .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+      .text-link { color: var(--green); font-weight: 700; }
+      .trust-note { margin-top: 25px; color: var(--muted); font-size: .84rem; }
+
+      .book-art {
+        position: relative;
+        display: grid;
+        min-height: 365px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 48% 48% 24px 24px;
+        background: #e6e8d8;
+      }
+      .sun { position: absolute; top: 44px; left: 56px; width: 86px; height: 86px; border-radius: 50%; background: #edc894; }
+      .leaf { position: absolute; bottom: -50px; right: 8%; width: 170px; height: 245px; border-radius: 100% 0 100% 0; background: #aec5a3; transform: rotate(-30deg); }
+      .book {
+        position: relative;
+        display: flex;
+        width: 190px;
+        height: 255px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 5px 14px 14px 5px;
+        background: #b65f43;
+        box-shadow: 20px 22px 35px #283a2c36, inset 8px 0 0 #87442f;
+        color: #fff7e7;
+        text-align: center;
+        transform: rotate(-7deg);
+      }
+      .book::before { position: absolute; top: 19px; bottom: 19px; left: 17px; width: 1px; background: #ffffff52; content: ""; }
+      .book .cover-mark { font-size: 2.5rem; line-height: 1; }
+      .book strong { margin-top: 20px; font-family: Georgia, serif; font-size: 1.5rem; }
+      .book small { margin-top: 5px; color: #f7d9bb; }
+      .art-caption { position: absolute; right: 18px; bottom: 18px; color: #526653; font-size: .8rem; }
+
+      .section { padding-block: 52px 72px; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+      h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.3; }
+      .section-heading p { margin: 5px 0 0; color: var(--muted); }
+      .shelf-note { color: var(--muted); font-size: .88rem; }
+      .shelf {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .shelf-card { min-height: 230px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+      .placeholder-cover {
+        display: grid;
+        position: relative;
+        width: 96px;
+        height: 128px;
+        margin-bottom: 20px;
+        place-items: center;
+        border: 1px solid #ffffff55;
+        border-radius: 5px 12px 12px 5px;
+        background: #e9eee5;
+        box-shadow: 8px 10px 18px #26392c20, inset 7px 0 0 #26392c18;
+        color: var(--green);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.2rem;
+        overflow: hidden;
+      }
+      .placeholder-cover::before {
+        position: absolute;
+        inset: 12px 10px auto 10px;
+        height: 1px;
+        background: currentColor;
+        opacity: .38;
+        content: "";
+      }
+      .placeholder-cover::after {
+        position: absolute;
+        right: 10px;
+        bottom: 9px;
+        left: 10px;
+        min-height: 8px;
+        border-bottom: 1px solid currentColor;
+        content: "";
+        opacity: .38;
+      }
+      .cover-habits { background: #c96f50; color: #fff5df; }
+      .cover-love { background: #a94f61; color: #fff2e5; }
+      .cover-self { background: #557a70; color: #eef6ee; }
+      .cover-depression { background: #59678a; color: #edf0f7; }
+      .cover-pride { background: #b58a46; color: #fff7dc; }
+      .shelf-card h3 { margin: 0; font-size: 1.05rem; }
+      .shelf-card p { margin: 7px 0 0; color: var(--muted); font-size: .91rem; }
+      .book-description {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .badge { display: inline-block; margin-top: 15px; border-radius: 999px; background: #f1eee5; color: #675d48; font-size: .77rem; padding: 3px 10px; }
+
+      .promise {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 34px;
+        margin-bottom: 72px;
+        padding: 34px;
+        border-radius: 22px;
+        background: #e9eee5;
+      }
+      .promise p { margin: 8px 0 0; color: var(--muted); }
+      .promise-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .promise-point { padding: 14px; border-radius: 12px; background: #ffffffa8; font-size: .91rem; }
+      .promise-point span { display: block; margin-bottom: 3px; color: var(--green); font-size: 1.2rem; }
+      .payment-box {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 28px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--card);
+      }
+      .payment-box p { color: var(--muted); }
+      .payment-qr {
+        width: 210px;
+        height: 210px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+      }
+      .payment-code-row {
+        display: flex;
+        max-width: 360px;
+        align-items: center;
+        gap: 8px;
+        margin: 12px auto 0;
+      }
+      .payment-code {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        color: var(--ink);
+        direction: ltr;
+        font-size: .78rem;
+        padding: 9px;
+        text-align: center;
+        user-select: all;
+      }
+      .copy-payment-code {
+        min-height: 40px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        padding: 0 12px;
+      }
+      .copy-payment-code:hover { background: var(--green-dark); }
+      .copy-status { min-height: 1.5em; margin: 5px 0 0; color: var(--green); font-size: .82rem; text-align: center; }
+
+      footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: .85rem; }
+      .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .footer-inner p { margin: 0; }
+      .footer-brand { color: var(--ink); font-weight: 800; }
+
+      .ai-assistant-button {
+        position: fixed;
+        z-index: 30;
+        left: 24px;
+        bottom: 24px;
+        width: 58px;
+        height: 58px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 12px 28px #1e302a38;
+        color: white;
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+      .ai-assistant-button:hover { background: var(--green-dark); }
+      .ai-assistant {
+        position: fixed;
+        z-index: 31;
+        left: 24px;
+        bottom: 94px;
+        display: none;
+        width: min(390px, calc(100vw - 28px));
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 18px 44px #1e302a33;
+      }
+      .ai-assistant.open { display: block; }
+      .ai-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        background: var(--green);
+        color: white;
+      }
+      .ai-header strong { display: block; }
+      .ai-header small { opacity: .82; }
+      .ai-close {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: #ffffff22;
+        color: white;
+        cursor: pointer;
+      }
+      .ai-messages {
+        height: 280px;
+        overflow-y: auto;
+        padding: 14px;
+        background: #f8f7f2;
+      }
+      .ai-message {
+        max-width: 88%;
+        margin-bottom: 9px;
+        border-radius: 13px 13px 13px 4px;
+        background: white;
+        box-shadow: 0 2px 8px #26392c10;
+        padding: 9px 12px;
+        font-size: .88rem;
+        line-height: 1.65;
+        white-space: pre-line;
+      }
+      .ai-message.user {
+        margin-right: auto;
+        border-radius: 13px 13px 4px 13px;
+        background: #e5ede6;
+      }
+      .ai-suggestions {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 10px 12px 4px;
+      }
+      .ai-suggestion {
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--green);
+        cursor: pointer;
+        padding: 6px 10px;
+        font-size: .78rem;
+      }
+      .ai-form {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .ai-input {
+        min-width: 0;
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--ink);
+        padding: 9px 13px;
+      }
+      .ai-input:focus { border-color: var(--green); outline: none; }
+      .ai-send {
+        width: 42px;
+        height: 42px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+      }
+
+      @media (max-width: 760px) {
+        .shell { width: min(100% - 28px, 560px); }
+        header { min-height: 70px; }
+        nav { gap: 14px; }
+        nav a:not(.nav-cta) { display: none; }
+        .nav-cta { min-height: 40px; padding-inline: 15px; font-size: .85rem; }
+        .hero { min-height: auto; grid-template-columns: 1fr; gap: 32px; padding-block: 52px; }
+        .book-art { min-height: 300px; }
+        .book { width: 155px; height: 215px; }
+        .shelf { grid-template-columns: 1fr; }
+        .shelf-card { min-height: 0; }
+        .section-heading { align-items: start; flex-direction: column; }
+        .promise { grid-template-columns: 1fr; padding: 24px; }
+        .payment-box { grid-template-columns: 1fr; padding: 22px; }
+        .payment-qr { width: min(210px, 100%); height: auto; justify-self: center; }
+        .footer-inner { align-items: start; flex-direction: column; }
+        .ai-assistant-button { left: 14px; bottom: 14px; }
+        .ai-assistant { left: 14px; bottom: 82px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <a class="brand" href="#" aria-label="رفّ، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ر</span>
+        <span>رفّ</span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#library">المكتبة</a>
+        <a href="#about">عن رفّ</a>
+        <a class="nav-cta" href="#library">اكتشف المكتبة</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div>
+          <div class="eyebrow">مساحة صغيرة لعالم كبير</div>
+          <h1>كتابك القادم<br><span>على بُعد صفحة.</span></h1>
+          <p class="hero-copy">
+            رفّ متجر عربي للكتب الإلكترونية. نبدأ بكتيّب عملي يساعدك على بناء عادات
+            أفضل، مع احترام حقوق المؤلفين ووضوح السعر قبل الطلب.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#library">تصفّح المكتبة</a>
+            <a class="text-link" href="#about">كيف نختار الكتب؟</a>
+          </div>
+          <p class="trust-note">تتم الطلبات يدويًا عبر واتساب، ويُرسل الملف بعد تأكيد الدفع.</p>
+        </div>
+        <div class="book-art" role="img" aria-label="رسم توضيحي لكتاب على خلفية هادئة">
+          <div class="sun"></div>
+          <div class="leaf"></div>
+          <div class="book">
+            <span class="cover-mark" aria-hidden="true">✳</span>
+            <strong>رفّ</strong>
+            <small>حكاية تبدأ هنا</small>
+          </div>
+          <span class="art-caption">مكان لكل فكرة جميلة</span>
+        </div>
+      </section>
+
+      <section class="section shell" id="library">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">إصدارات رفّ الرقمية</div>
+            <h2>اختر ما يلائِمك اليوم</h2>
+            <p>أربع كتيبات عربية قصيرة للمبادرة والتأمل والدعم اليومي.</p>
+          </div>
+          <span class="shelf-note">كل كتيب رقمي · 150 ليرة سورية</span>
+        </div>
+        <div class="shelf">
+          <article class="shelf-card">
+            <div class="placeholder-cover cover-habits" aria-label="غلاف كتاب خطوة صغيرة، عادة تدوم" role="img">✳</div>
+            <h3>خطوة صغيرة، عادة تدوم</h3>
+            <p class="book-description" title="دليل مبسّط لبناء عادة صغيرة تدوم">دليل مبسّط لبناء عادة صغيرة تدوم.</p>
+            <span class="badge">نسخة رقمية · 150 ليرة سورية</span>
+            <p style="margin-top: 16px">
+              <a
+                class="button"
+                href="#payment"
+                target="_blank"
+                rel="noopener noreferrer"
+              >طريقة الدفع</a>
+            </p>
+          </article>
+          <article class="shelf-card">
+            <div class="placeholder-cover cover-love" aria-label="غلاف كتاب الحب الراجح" role="img">♡</div>
+            <h3>الحب الراجح</h3>
+            <p class="book-description" title="تعلم الحب بالحدود والوضوح والاحترام">تعلم الحب بالحدود والوضوح والاحترام.</p>
+            <span class="badge">نسخة رقمية · 150 ليرة سورية</span>
+            <p style="margin-top: 16px">
+              <a class="button" href="#payment">طريقة الدفع</a>
+            </p>
+          </article>
+          <article class="shelf-card">
+            <div class="placeholder-cover cover-self" aria-label="غلاف كتاب العودة إلى النفس" role="img">◉</div>
+            <h3>العودة إلى النفس</h3>
+            <p class="book-description" title="أدوات هادئة للإصغاء لنفسك وفهم قيمك">أدوات هادئة للإصغاء لنفسك وفهم قيمك.</p>
+            <span class="badge">نسخة رقمية · 150 ليرة سورية</span>
+            <p style="margin-top: 16px">
+              <a class="button" href="#payment">طريقة الدفع</a>
+            </p>
+          </article>
+          <article class="shelf-card">
+            <div class="placeholder-cover cover-depression" aria-label="غلاف كتاب حين يثقل اليوم" role="img">☁</div>
+            <h3>حين يثقل اليوم</h3>
+            <p class="book-description" title="خطوات دعم عملية للأيام الثقيلة وطلب المساعدة">خطوات دعم للأيام الثقيلة وطلب المساعدة.</p>
+            <span class="badge">نسخة رقمية · 150 ليرة سورية</span>
+            <p style="margin-top: 16px">
+              <a class="button" href="#payment">طريقة الدفع</a>
+            </p>
+          </article>
+          <article class="shelf-card">
+            <div class="placeholder-cover cover-pride" aria-label="غلاف كتاب الكبرياء والكرامة" role="img">◆</div>
+            <h3>الكبرياء والكرامة</h3>
+            <p class="book-description" title="حافظ على كرامتك وتقبل النقد والاعتذار">حافظ على كرامتك وتقبل النقد والاعتذار.</p>
+            <span class="badge">نسخة رقمية · 150 ليرة سورية</span>
+            <p style="margin-top: 16px">
+              <a class="button" href="#payment">طريقة الدفع</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="payment">
+        <div class="payment-box">
+          <div>
+            <div class="eyebrow">الدفع عبر شام كاش</div>
+            <h2>ادفع 150 ليرة سورية</h2>
+            <p>امسح رمز الاستلام في تطبيق شام كاش، وحوّل قيمة الكتاب. بعد التحويل، أرسل اسم الكتاب وإيصال الدفع عبر واتساب. نراجع التحويل يدويًا ونرسل الملف بعد التأكد من وصول المبلغ.</p>
+            <a
+              class="button"
+              href="https://wa.me/905555277477?text=مرحبًا،%20حوّلت%20150%20ليرة%20سورية%20عبر%20شام%20كاش.%20اسم%20الكتاب:%20____.%20سأرسل%20إيصال%20الدفع."
+              target="_blank"
+              rel="noopener noreferrer"
+            >أرسل الإيصال عبر واتساب</a>
+            <p><small>الدفع لا يُؤكّد آليًا؛ لا ترسل رمز تحقق أو كلمة مرور. أرسل إيصال التحويل فقط.</small></p>
+          </div>
+          <div>
+            <img class="payment-qr" src="shamcash-qr.svg" alt="رمز الاستلام العام للدفع عبر شام كاش">
+            <div class="payment-code-row">
+              <code class="payment-code" id="paymentCode">839580bfad9a76c30f9a2e27572d59a8</code>
+              <button class="copy-payment-code" id="copyPaymentCode" type="button">نسخ</button>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="promise shell" id="about">
+        <div>
+          <div class="eyebrow">وعد رفّ</div>
+          <h2>كتب مفيدة،<br>وحقوق محفوظة.</h2>
+          <p>نبدأ بكتيّب أصلي من إعداد رفّ. نعرض السعر بوضوح ولا نرسل أي ملف قبل تأكيد الطلب والدفع يدويًا.</p>
+        </div>
+        <div class="promise-points">
+          <div class="promise-point"><span aria-hidden="true">✓</span>سعر واضح قبل الطلب</div>
+          <div class="promise-point"><span aria-hidden="true">♡</span>احترام حقوق المؤلفين</div>
+          <div class="promise-point"><span aria-hidden="true">↗</span>طلب مباشر عبر واتساب</div>
+          <div class="promise-point"><span aria-hidden="true">⌕</span>تسليم يدوي بعد الدفع</div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ai-assistant" id="aiAssistant" aria-label="مساعد رفّ الذكي">
+      <div class="ai-header">
+        <div>
+          <strong>مساعد رفّ الذكي</strong>
+          <small>يساعدك في اختيار كتابك</small>
+        </div>
+        <button class="ai-close" id="aiClose" type="button" aria-label="إغلاق المساعد">×</button>
+      </div>
+      <div class="ai-messages" id="aiMessages" role="log" aria-live="polite">
+        <div class="ai-message">مرحبًا! أخبرني ما الذي تبحث عنه، وسأرشّح لك الكتاب الأنسب من مكتبة رفّ.</div>
+      </div>
+      <div class="ai-suggestions" aria-label="اقتراحات الأسئلة">
+        <button class="ai-suggestion" type="button" data-question="ما الفرق بين الكتب؟">ما الفرق بين الكتب؟</button>
+        <button class="ai-suggestion" type="button" data-question="كيف أشتري؟">كيف أشتري؟</button>
+        <button class="ai-suggestion" type="button" data-question="لدي ضغط نفسي">لدي ضغط نفسي</button>
+      </div>
+      <form class="ai-form" id="aiForm">
+        <input class="ai-input" id="aiInput" type="text" maxlength="300" placeholder="اكتب سؤالك هنا..." autocomplete="off" aria-label="سؤالك للمساعد">
+        <button class="ai-send" type="submit" aria-label="إرسال">↑</button>
+      </form>
+    </aside>
+    <button class="ai-assistant-button" id="aiButton" type="button" aria-controls="aiAssistant" aria-expanded="false" aria-label="فتح مساعد رفّ الذكي">✦</button>
+
+    <footer>
+      <div class="footer-inner shell">
+        <span class="footer-brand">رفّ</span>
+        <p>شام كاش يدويًا: 150 ليرة سورية للكتيّب، مع تأكيد التحويل عبر واتساب.</p>
+        <p>© <span id="year"></span> رفّ</p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const aiAssistant = document.getElementById("aiAssistant");
+      const aiButton = document.getElementById("aiButton");
+      const aiClose = document.getElementById("aiClose");
+      const aiForm = document.getElementById("aiForm");
+      const aiInput = document.getElementById("aiInput");
+      const aiMessages = document.getElementById("aiMessages");
+      const copyPaymentCode = document.getElementById("copyPaymentCode");
+      const paymentCode = document.getElementById("paymentCode");
+      const copyStatus = document.getElementById("copyStatus");
+
+      function setAssistant(open) {
+        aiAssistant.classList.toggle("open", open);
+        aiButton.setAttribute("aria-expanded", String(open));
+        if (open) aiInput.focus();
+      }
+
+      function addMessage(text, isUser = false) {
+        const message = document.createElement("div");
+        message.className = "ai-message" + (isUser ? " user" : "");
+        message.textContent = text;
+        aiMessages.appendChild(message);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }
+
+      function answerQuestion(question) {
+        const text = question.trim();
+        const normalized = text.toLocaleLowerCase("ar");
+
+        if (!text) return "اكتب سؤالك أولًا، مثل: «كيف أشتري؟»";
+
+        if (/إيذاء|أؤذي|انتحار|أموت|الخطر|لا أريد الحياة|أفكر في الموت/.test(normalized)) {
+          return "أشعر أن أمنك مهم جدًا الآن. إذا كنت قلقًا من إيذاء نفسك أو تعتقد أنك في خطر، اتصل بالطوارئ أو بجهة صحية موثوقة في بلدك، وأخبر شخصًا تثق به بأن يبقى قريبًا منك الآن. لا تبقَ وحدك. لا يستطيع المساعد هنا تقديم تدخّل طوارئ أو تشخيصًا.";
+        }
+
+        if (/ثقل|اكتئاب|حزين|كئيب|ضغط نفسي|توتر|حالي ثقيلة|نفسية/.test(normalized)) {
+          return "يمكن أن تكون مناسبًا لك «حين يثقل اليوم»: خطوات داعمة للأيام الثقيلة وطلب المساعدة. سعره 150 ليرة سورية. هذا الكتيب دعمٌ معرفي وليس علاجًا أو بديلًا عن مختص. إذا استمرت الأعراض أسبوعين أو أكثر، فالاستعانة بطبيب أو معالج مرخص خطوة جيدة.";
+        }
+        if (/حب|علاقة|زوج|حدود|خلاف/.test(normalized)) {
+          return "اختر «الحب الراجح» إذا تريد التعامل مع الحدود والوضوح والاختلاف من دون إيذاء. سعره 150 ليرة سورية.";
+        }
+        if (/نفس|ذات|قيم|ثقة|تقدير/.test(normalized)) {
+          return "«العودة إلى النفس» مناسب لفهم القيم والإصغاء لنفسك والابتعاد عن حكمك القاسي. سعره 150 ليرة سورية.";
+        }
+        if (/كبرياء|فخر|كرامة|اعتذار|نقد/.test(normalized)) {
+          return "«الكبرياء والكرامة» يناسبك لفهم الفرق بين الكرامة الصحية والكبرياء، والاستماع للنقد والاعتذار بوضوح. سعره 150 ليرة سورية.";
+        }
+        if (/عادة|حماس|تعود|تنظيم|بداية|تأجيل/.test(normalized)) {
+          return "اختر «خطوة صغيرة، عادة تدوم» لبناء عادة صغيرة قابلة للاستمرار. سعره 150 ليرة سورية.";
+        }
+        if (/سعر|أسعار|بكم|دولار/.test(normalized)) {
+          return "جميع الكتيبات الرقمية سعرها 150 ليرة سورية للكتيب الواحد.";
+        }
+        if (/اشتري|شراء|أطلب|طلب|دفع|واتساب|تسليم/.test(normalized)) {
+          return "اضغط «اطلب عبر واتساب» تحت الكتيب الذي تريد شراءه، ثم أغلق الطلب مع فريق رفّ. يُرسل الملف بعد تأكيد وسيلة الدفع والتسليم يدويًا.";
+        }
+        if (/فرق|كل الكتب|الكتب|أي كتاب|توصي/.test(normalized)) {
+          return "إرشادات سريعة:\n• العادات: خطوة صغيرة، عادة تدوم\n• العلاقات والحب: الحب الراجح\n• فهم النفس والقيم: العودة إلى النفس\n• الأيام الثقيلة والدعم: حين يثقل اليوم\n• النقد والاعتذار والكرامة: الكبرياء والكرامة\nكلها بسعر 150 ليرة سورية.";
+        }
+        if (/مرحبا|السلام|أهلا|هاي|صباح|مساء/.test(normalized)) {
+          return "أهلًا بك في رفّ. أخبرني موضوع اهتمامك أو اكتب مثل: «أريد كتابًا عن الحب».";
+        }
+
+        return "يمكنني مساعدتك باختيار أحد كتيبات رفّ أو شرح طريقة الطلب والسعر. جرّب أن تذكر الموضوع بوضوح، مثل «أريد كتابًا عن العادات» أو «أواجه ضغطًا نفسيًا».";
+      }
+
+      aiButton.addEventListener("click", () => setAssistant(!aiAssistant.classList.contains("open")));
+      aiClose.addEventListener("click", () => setAssistant(false));
+      aiForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const question = aiInput.value;
+        if (!question.trim()) return;
+        addMessage(question, true);
+        aiInput.value = "";
+        window.setTimeout(() => addMessage(answerQuestion(question)), 220);
+      });
+      document.querySelectorAll(".ai-suggestion").forEach((button) => {
+        button.addEventListener("click", () => {
+          aiInput.value = button.dataset.question;
+          aiForm.requestSubmit();
+        });
+      });
+
+      copyPaymentCode.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(paymentCode.textContent.trim());
+          copyStatus.textContent = "تم نسخ السطر.";
+        } catch {
+          copyStatus.textContent = "تعذّر النسخ تلقائيًا. حدّد السطر وانسخه يدويًا.";
+        }
+      });
+    </script>
+  </body>
+</html>
