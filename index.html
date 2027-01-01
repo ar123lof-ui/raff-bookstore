@@ -58,7 +58,7 @@
 
       nav { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .93rem; }
       nav a:hover { color: var(--green); }
-      .nav-cta, .button {
+      .nav-cta, .nav-donate, .button {
         display: inline-flex;
         min-height: 46px;
         align-items: center;
@@ -73,6 +73,8 @@
         transition: background .2s, transform .2s;
       }
       .nav-cta:hover, .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+      .nav-donate { background: #a94f61; }
+      .nav-donate:hover { background: #893c4d; transform: translateY(-1px); }
 
       .hero {
         display: grid;
@@ -403,6 +405,7 @@
         <a href="#library">المكتبة</a>
         <a href="#about">عن رفّ</a>
         <a class="nav-cta" href="#library">اكتشف المكتبة</a>
+        <a class="nav-donate" href="#donation">تبرعات لأهل غزة</a>
       </nav>
     </header>
 
@@ -526,6 +529,31 @@
         </div>
       </section>
 
+      <section class="section shell" id="donation">
+        <div class="payment-box">
+          <div>
+            <div class="eyebrow">مبادرة شخصية</div>
+            <h2>تبرعات لأهل غزة</h2>
+            <p>هذه مبادرة شخصية وليست جمعية إغاثية أو حملة معتمدة. يصل التحويل أولًا إلى حساب منظم المتجر الشخصي عبر شام كاش، ويذكر المنظم أنه سيحوّل التبرعات إلى مستفيدين في غزة. لا يوجد تأكيد أو تتبع آلي للتحويل أو التوزيع؛ تبرع فقط إذا كنت موافقًا على ذلك.</p>
+            <p>امسح الرمز في تطبيق شام كاش وأدخل المبلغ الذي ترغب به. بعد التحويل، يمكنك إرسال الإيصال عبر واتساب.</p>
+            <a
+              class="button"
+              href="https://wa.me/905555277477?text=مرحبًا،%20أرسلت%20تبرعًا%20لأهل%20غزة%20عبر%20شام%20كاش،%20وسأرسل%20إيصال%20التحويل."
+              target="_blank"
+              rel="noopener noreferrer"
+            >أرسل إيصال التبرع</a>
+          </div>
+          <div>
+            <img class="payment-qr" src="shamcash-qr.svg" alt="رمز الاستلام العام للدفع عبر شام كاش">
+            <div class="payment-code-row">
+              <code class="payment-code" id="donationCode">839580bfad9a76c30f9a2e27572d59a8</code>
+              <button class="copy-payment-code" id="copyDonationCode" type="button">نسخ</button>
+            </div>
+            <p class="copy-status" id="donationCopyStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
       <section class="promise shell" id="about">
         <div>
           <div class="eyebrow">وعد رفّ</div>
@@ -583,6 +611,9 @@
       const copyPaymentCode = document.getElementById("copyPaymentCode");
       const paymentCode = document.getElementById("paymentCode");
       const copyStatus = document.getElementById("copyStatus");
+      const copyDonationCode = document.getElementById("copyDonationCode");
+      const donationCode = document.getElementById("donationCode");
+      const donationCopyStatus = document.getElementById("donationCopyStatus");
 
       function setAssistant(open) {
         aiAssistant.classList.toggle("open", open);
@@ -662,6 +693,15 @@
           copyStatus.textContent = "تم نسخ السطر.";
         } catch {
           copyStatus.textContent = "تعذّر النسخ تلقائيًا. حدّد السطر وانسخه يدويًا.";
+        }
+      });
+
+      copyDonationCode.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(donationCode.textContent.trim());
+          donationCopyStatus.textContent = "تم نسخ بيانات شام كاش.";
+        } catch {
+          donationCopyStatus.textContent = "تعذّر النسخ تلقائيًا. حدّد السطر وانسخه يدويًا.";
         }
       });
     </script>
